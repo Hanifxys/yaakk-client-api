@@ -40,7 +40,7 @@ tokio = { workspace = true, features = [
   "signal",
   "time",
 ] }
-walkdir = "2"
+walkdir = "3"
 webbrowser = "1"
 zip = "9.0.5"
 yaak = { workspace = true }
