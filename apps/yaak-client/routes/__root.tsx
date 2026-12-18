@@ -33,7 +33,7 @@ function RouteComponent() {
         <Hotkeys>
           <ClientEditorHost>
             <LazyMotion strict features={motionFeatures}>
-              <MotionConfig transition={{ duration: 0.1 }}>
+              <MotionConfig transition={{ duration: 0.1 }} reducedMotion="user">
                 <Suspense>
                   <Toasts />
                   <Dialogs />

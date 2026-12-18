@@ -10,7 +10,7 @@ export const defaultDarkTheme: Theme = {
     text: "hsl(224, 24%, 92%)",
     textSubtle: "hsl(224, 15%, 64%)",
     textSubtlest: "hsl(224, 12%, 44%)",
-    border: "hsl(228, 18%, 17%)",
+    border: "hsl(228, 16%, 21%)",
     primary: "hsl(258, 95%, 74%)",
     secondary: "hsl(222, 18%, 58%)",
     info: "hsl(198, 96%, 62%)",
@@ -31,20 +31,20 @@ export const defaultDarkTheme: Theme = {
     },
     dialog: {
       surface: "hsl(228, 24%, 10%)",
-      border: "hsl(228, 20%, 20%)",
+      border: "hsl(228, 18%, 24%)",
     },
     sidebar: {
       surface: "hsl(228, 24%, 6.5%)",
-      border: "hsl(228, 18%, 14%)",
+      border: "hsl(228, 16%, 18%)",
       surfaceHighlight: "hsl(228, 22%, 12%)",
     },
     responsePane: {
       surface: "hsl(228, 22%, 7.5%)",
-      border: "hsl(228, 18%, 15%)",
+      border: "hsl(228, 16%, 19%)",
     },
     appHeader: {
       surface: "hsl(228, 26%, 5.5%)",
-      border: "hsl(228, 18%, 13%)",
+      border: "hsl(228, 16%, 17%)",
     },
   },
 };
