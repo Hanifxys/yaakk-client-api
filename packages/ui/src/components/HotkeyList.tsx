@@ -14,13 +14,15 @@ interface Props {
 export const HotkeyList = ({ hotkeys, bottomSlot, className }: Props) => {
   return (
     <div className={classNames(className, "h-full flex items-center justify-center")}>
-      <div className="grid gap-2 grid-cols-[auto_auto]">
+      {/* Shortcut legend: label on the left, keycap on the right, with a wide enough
+          gutter that every row lines up and the keycaps read as one set. */}
+      <div className="grid grid-cols-[auto_auto] items-center gap-x-10 gap-y-3">
         {hotkeys.map((hotkey) => (
           <Fragment key={hotkey}>
-            <HotkeyLabel className="truncate" action={hotkey} />
+            <HotkeyLabel className="truncate text-sm" action={hotkey} />
             {/* Keep this grid cell when Hotkey renders nothing so later rows stay aligned. */}
-            <div className="ml-4">
-              <Hotkey action={hotkey} />
+            <div className="justify-self-end">
+              <Hotkey action={hotkey} variant="with-bg" />
             </div>
           </Fragment>
         ))}

@@ -778,6 +778,9 @@ function TreeInner<T extends { id: string }>(
               "focus-within:[&_.tree-item.selected]:bg-surface-active",
               "not-focus-within:[&_.tree-item.selected:not([data-context-menu-open])]:bg-surface-highlight",
               "[&_.tree-item.selected[data-context-menu-open]]:bg-surface-active",
+              // A 2px accent edge marks the selected row. It's a background-image so it
+              // composites with the selection's background-color instead of fighting it.
+              "[&_.tree-item.selected]:bg-[linear-gradient(90deg,var(--primary)_0,var(--primary)_2px,transparent_2px)]",
               // Round the items, but only if the ends of the selection.
               // Also account for the drop marker being in between items
               "[&_.tree-item]:rounded-md",

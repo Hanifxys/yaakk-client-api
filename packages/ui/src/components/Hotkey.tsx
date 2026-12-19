@@ -29,8 +29,10 @@ export function HotkeyRaw({ labelParts, className, variant }: HotkeyRawProps) {
     <HStack
       className={classNames(
         className,
+        // With a background it reads as a physical keycap: monospace, a hair of inset
+        // shading along the bottom edge, and a tight even box — not a flat grey label.
         variant === "with-bg" &&
-          "rounded-sm bg-surface-highlight px-1 border border-border text-text-subtle",
+          "rounded-sm border border-border bg-surface-highlight px-1.5 py-0.5 font-mono text-2xs leading-none text-text-subtle shadow-[inset_0_-1px_0_0_var(--shadow)]",
         variant === "text" && "text-text-subtlest",
       )}
     >

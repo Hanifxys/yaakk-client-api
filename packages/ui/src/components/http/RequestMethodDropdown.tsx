@@ -68,7 +68,11 @@ export const RequestMethodDropdown = memo(function RequestMethodDropdown({
 
   const button = (
     <Button size="xs" className={classNames(className, "text-text-subtle hover:text")}>
-      <HttpMethodTagRaw method={method} colored={colored} />
+      {/* The verb sits in its own chip so the method reads as a fixed, scannable field
+          at the head of the URL bar instead of as leading text inside the input. */}
+      <span className="inline-flex items-center rounded-sm border border-border-subtle bg-surface-highlight px-1.5">
+        <HttpMethodTagRaw method={method} colored={colored} />
+      </span>
     </Button>
   );
 
