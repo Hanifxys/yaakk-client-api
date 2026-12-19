@@ -19,7 +19,7 @@ describe("HotkeyList", () => {
     );
 
     expect(markup).toContain(
-      '<span>sidebar.selected.move</span><div class="ml-4"></div><span>request.send</span>',
+      '<span>sidebar.selected.move</span><div class="justify-self-end"></div><span>request.send</span>',
     );
   });
 });
