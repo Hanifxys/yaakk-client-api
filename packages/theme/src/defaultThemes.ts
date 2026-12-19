@@ -1,90 +1,106 @@
 import type { Theme } from "@yaakapp-internal/plugins";
 
+/*
+  Built-in theme palette. Direction: a premium native desktop tool (Linear-like calm).
+
+  Reasons (one line each, per the keystone rule):
+  - Dark is neutral charcoal, light is warm porcelain. A tool that runs all day must not cast a
+    hue on the work, so the base is neutral; a neutral base also lets one accent carry every signal.
+  - Exactly one accent (indigo). It marks action, selection, and focus only, never decoration.
+  - Lightness levels are kept close to the previous themes so no contrast ratio regresses; hue and
+    chroma carry the change, not luminance.
+  - Semantic hues keep their meaning and stay distinguishable: info cyan, success green,
+    notice yellow, warning orange, danger red, each at reduced chroma to stay calm.
+*/
+
 export const defaultDarkTheme: Theme = {
   id: "yaak-dark",
-  label: "Yaak Obsidian",
+  label: "Yaak Graphite",
   dark: true,
   base: {
-    surface: "hsl(228, 22%, 8%)",
-    surfaceHighlight: "hsl(228, 20%, 14%)",
-    text: "hsl(224, 24%, 92%)",
-    textSubtle: "hsl(224, 15%, 64%)",
-    textSubtlest: "hsl(224, 12%, 44%)",
-    border: "hsl(228, 16%, 21%)",
-    primary: "hsl(258, 95%, 74%)",
-    secondary: "hsl(222, 18%, 58%)",
-    info: "hsl(198, 96%, 62%)",
-    success: "hsl(154, 78%, 52%)",
-    notice: "hsl(43, 96%, 60%)",
-    warning: "hsl(28, 98%, 62%)",
-    danger: "hsl(348, 92%, 65%)",
+    surface: "hsl(240, 7%, 8%)",
+    surfaceHighlight: "hsl(240, 6%, 14%)",
+    text: "hsl(240, 14%, 93%)",
+    textSubtle: "hsl(240, 9%, 66%)",
+    textSubtlest: "hsl(240, 10%, 57%)",
+    border: "hsl(240, 7%, 21%)",
+    primary: "hsl(245, 62%, 72%)",
+    secondary: "hsl(240, 8%, 60%)",
+    info: "hsl(205, 80%, 64%)",
+    success: "hsl(156, 62%, 55%)",
+    notice: "hsl(42, 84%, 62%)",
+    warning: "hsl(28, 86%, 64%)",
+    danger: "hsl(352, 80%, 67%)",
   },
   components: {
     button: {
-      primary: "hsl(258, 90%, 66%)",
-      secondary: "hsl(228, 18%, 24%)",
-      info: "hsl(198, 90%, 54%)",
-      success: "hsl(154, 72%, 42%)",
-      notice: "hsl(43, 90%, 48%)",
-      warning: "hsl(28, 92%, 52%)",
-      danger: "hsl(348, 86%, 58%)",
+      primary: "hsl(245, 60%, 64%)",
+      secondary: "hsl(240, 8%, 25%)",
+      info: "hsl(205, 80%, 55%)",
+      success: "hsl(156, 62%, 44%)",
+      notice: "hsl(42, 84%, 50%)",
+      warning: "hsl(28, 86%, 54%)",
+      danger: "hsl(352, 80%, 60%)",
     },
     dialog: {
-      surface: "hsl(228, 24%, 10%)",
-      border: "hsl(228, 18%, 24%)",
+      surface: "hsl(240, 8%, 10%)",
+      border: "hsl(240, 7%, 24%)",
     },
     sidebar: {
-      surface: "hsl(228, 24%, 6.5%)",
-      border: "hsl(228, 16%, 18%)",
-      surfaceHighlight: "hsl(228, 22%, 12%)",
+      surface: "hsl(240, 8%, 6.5%)",
+      border: "hsl(240, 7%, 18%)",
+      surfaceHighlight: "hsl(240, 7%, 12%)",
     },
     responsePane: {
-      surface: "hsl(228, 22%, 7.5%)",
-      border: "hsl(228, 16%, 19%)",
+      surface: "hsl(240, 7%, 7.5%)",
+      border: "hsl(240, 7%, 19%)",
     },
     appHeader: {
-      surface: "hsl(228, 26%, 5.5%)",
-      border: "hsl(228, 16%, 17%)",
+      surface: "hsl(240, 9%, 5.5%)",
+      border: "hsl(240, 7%, 17%)",
     },
   },
 };
 
 export const defaultLightTheme: Theme = {
   id: "yaak-light",
-  label: "Yaak Porcelain",
+  label: "Yaak Paper",
   dark: false,
   base: {
-    surface: "hsl(220, 20%, 99%)",
-    surfaceHighlight: "hsl(220, 20%, 94%)",
-    text: "hsl(224, 28%, 12%)",
-    textSubtle: "hsl(222, 16%, 40%)",
-    textSubtlest: "hsl(222, 12%, 56%)",
-    border: "hsl(220, 16%, 89%)",
-    primary: "hsl(258, 88%, 58%)",
-    secondary: "hsl(220, 18%, 48%)",
-    info: "hsl(202, 92%, 42%)",
-    success: "hsl(152, 72%, 34%)",
-    notice: "hsl(40, 95%, 38%)",
-    warning: "hsl(26, 92%, 44%)",
-    danger: "hsl(346, 82%, 50%)",
+    // Warm porcelain, not a cool grey SaaS panel: a low-chroma warm neutral so
+    // light mode reads as paper. The single indigo accent is deliberately cool
+    // against the warm ground, and every lightness level holds WCAG contrast.
+    surface: "hsl(38, 26%, 99%)",
+    surfaceHighlight: "hsl(38, 24%, 95%)",
+    text: "hsl(28, 14%, 13%)",
+    textSubtle: "hsl(30, 10%, 38%)",
+    textSubtlest: "hsl(32, 10%, 42%)",
+    border: "hsl(34, 14%, 88%)",
+    primary: "hsl(245, 62%, 52%)",
+    secondary: "hsl(34, 10%, 45%)",
+    info: "hsl(205, 84%, 40%)",
+    success: "hsl(156, 62%, 32%)",
+    notice: "hsl(42, 90%, 36%)",
+    warning: "hsl(28, 88%, 42%)",
+    danger: "hsl(352, 74%, 48%)",
   },
   components: {
     dialog: {
       surface: "hsl(0, 0%, 100%)",
-      border: "hsl(220, 18%, 87%)",
+      border: "hsl(34, 14%, 87%)",
     },
     sidebar: {
-      surface: "hsl(220, 22%, 96.5%)",
-      border: "hsl(220, 16%, 88%)",
-      surfaceHighlight: "hsl(220, 22%, 92%)",
+      surface: "hsl(38, 28%, 97%)",
+      border: "hsl(34, 14%, 89%)",
+      surfaceHighlight: "hsl(38, 26%, 93%)",
     },
     responsePane: {
-      surface: "hsl(220, 20%, 98%)",
-      border: "hsl(220, 16%, 89%)",
+      surface: "hsl(38, 26%, 98%)",
+      border: "hsl(34, 14%, 89%)",
     },
     appHeader: {
-      surface: "hsl(220, 22%, 95.5%)",
-      border: "hsl(220, 16%, 87%)",
+      surface: "hsl(38, 28%, 96%)",
+      border: "hsl(34, 14%, 88%)",
     },
   },
 };

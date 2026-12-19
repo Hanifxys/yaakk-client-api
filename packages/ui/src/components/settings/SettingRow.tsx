@@ -44,7 +44,9 @@ export function SettingsSection({
     <section className={classNames(className, "w-full")}>
       {showHeader && (
         <div className="border-b border-border-subtle pb-2">
-          {title != null && <div className="text-text-subtle">{title}</div>}
+          {/* A section label reads as an eyebrow: medium weight, quiet colour, so it sits
+              below the page heading and above the row titles without competing with either. */}
+          {title != null && <div className="font-medium text-text-subtle">{title}</div>}
           {description != null && <p className="mt-1 text-sm text-text-subtlest">{description}</p>}
         </div>
       )}
@@ -79,14 +81,16 @@ export function SettingRow({
         )}
       >
         <div className="min-w-0">
-          <div className="text text-text">{title}</div>
+          {/* The title carries the hierarchy: medium weight against the regular-weight
+              description, so the two never read as one blur of text. */}
+          <div className="font-medium text-text">{title}</div>
           {description != null && (
             <div className="mt-1 max-w-2xl text-sm text-text-subtle">{description}</div>
           )}
         </div>
         <div
           className={classNames(
-            "flex min-w-0 items-center justify-start @[40rem]:justify-end",
+            "flex min-w-0 items-center justify-start @[30rem]:justify-end",
             controlClassName,
           )}
         >
@@ -171,7 +175,7 @@ export function SettingCommand({
         disabled && "opacity-disabled",
       )}
     >
-      <div className="flex min-w-0 items-center gap-2 text text-text">
+      <div className="flex min-w-0 items-center gap-2 text-text">
         <span>{title}</span>
         {done != null && done !== false && (
           <span className="inline-flex items-center gap-1 text-sm text-success">

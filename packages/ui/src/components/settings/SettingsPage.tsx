@@ -18,11 +18,11 @@ export interface SettingsPageProps {
  */
 export function SettingsPage({ title, description, actions, banner, children }: SettingsPageProps) {
   return (
-    <div className="mb-4">
+    <div className="mb-6">
       <div className="flex items-start justify-between gap-3">
         <div>
           <Heading>{title}</Heading>
-          {description != null && <p className="text-text-subtle">{description}</p>}
+          {description != null && <p className="mt-1 text-text-subtle">{description}</p>}
         </div>
         {actions}
       </div>

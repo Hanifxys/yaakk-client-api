@@ -312,6 +312,8 @@ function TreeItem_<T extends { id: string }>({
         "tree-item",
         "h-sm",
         "grid grid-cols-[auto_minmax(0,1fr)]",
+        // Full-width row hover (radius comes from the `.tree-item` rule in Tree.tsx)
+        "hover:bg-surface-highlight",
         editing && "ring-1 focus-within:ring-focus",
         dropHover != null && "relative z-10 ring-2 ring-primary",
         dropHover === "animate" && "animate-blinkRing",
@@ -358,7 +360,7 @@ function TreeItem_<T extends { id: string }>({
           onClick={handleClick}
           onDoubleClick={handleDoubleClick}
           disabled={editing}
-          className="cursor-default tree-item-inner pr-1 focus:outline-hidden flex items-center gap-2 h-full whitespace-nowrap"
+          className="cursor-pointer tree-item-inner pr-1 flex items-center gap-2 h-full whitespace-nowrap"
           {...attributes}
           {...listeners}
           tabIndex={isLastSelected ? 0 : -1}

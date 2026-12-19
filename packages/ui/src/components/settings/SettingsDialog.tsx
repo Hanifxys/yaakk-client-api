@@ -40,7 +40,7 @@ export interface SettingsDialogProps {
   title?: string;
 }
 
-const DEFAULT_CONTENT_CLASS = "overflow-y-auto h-full px-6 py-4!";
+const DEFAULT_CONTENT_CLASS = "overflow-y-auto h-full px-6 py-6!";
 
 /**
  * Yaak's settings: a title bar, the tabs down the left with their icons, and the active tab's

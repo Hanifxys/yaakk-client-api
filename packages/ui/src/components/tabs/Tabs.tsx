@@ -498,18 +498,20 @@ function TabButton({
           onChangeValue?.(tab.value);
         },
     className: classNames(
-      "flex items-center rounded-sm whitespace-nowrap",
+      "flex items-center rounded-md whitespace-nowrap",
       "px-2! ml-px",
       "outline-hidden",
       "ring-none",
       "focus-visible-or-class:outline-2",
-      addBorders && "border focus-visible:bg-surface-highlight",
-      isActive ? "text-text" : "text-text-subtle",
-      isActive && addBorders
-        ? "border-surface-active bg-surface-active"
-        : layout === "vertical"
-          ? "border-border-subtle"
-          : "border-transparent",
+      // Inactive tabs stay quiet; hovering lifts them to full text on a subtle rounded surface
+      isActive ? "text-text" : "text-text-subtle hocus:text-text hocus:bg-surface-highlight",
+      // Active tab: a single 2px accent indicator — an underline in the request strip…
+      isActive &&
+        layout === "vertical" &&
+        !addBorders &&
+        "relative after:pointer-events-none after:absolute after:inset-x-2 after:bottom-0 after:h-0.5 after:rounded-sm after:bg-primary after:content-['']",
+      // …or a faint surface in nav lists (settings, multipart), never a heavy filled pill
+      isActive && (addBorders || layout === "horizontal") && "bg-surface-active",
       layout === "horizontal" && "min-w-40",
       isDragging && "opacity-50",
       overlay && "opacity-80",

@@ -574,7 +574,7 @@ function Sidebar({ className }: { className?: string }) {
       aria-hidden={hidden ?? undefined}
       className={classNames(className, "h-full grid grid-rows-[auto_minmax(0,1fr)_auto]")}
     >
-      <div className="w-full pl-3 pr-0.5 pt-3 grid grid-cols-[minmax(0,1fr)_auto] items-center">
+      <div className="w-full pl-3 pr-1.5 pt-2.5 grid grid-cols-[minmax(0,1fr)_auto] items-center">
         {(tree.children?.length ?? 0) > 0 && (
           <>
             <Input
@@ -721,7 +721,7 @@ function Sidebar({ className }: { className?: string }) {
           renderContextMenu={renderContextMenuFn}
           onActivate={handleActivate}
           getEditOptions={getEditOptions}
-          className="pl-2 pr-3 pt-2 pb-2"
+          className="pl-2 pr-2 pt-1 pb-3"
           onDragEnd={handleDragEnd}
         />
       )}
