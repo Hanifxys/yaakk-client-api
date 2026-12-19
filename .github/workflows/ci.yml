@@ -8,10 +8,17 @@ name: Lint and Test
 permissions:
   contents: read
 
+concurrency:
+  # Superseded pushes to the same ref cancel the in-flight run, so a busy branch
+  # never queues two near-identical ~20 minute suites.
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   test:
     name: Lint/Test
     runs-on: macos-latest
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: voidzero-dev/setup-vp@v1
@@ -23,6 +30,16 @@ jobs:
         with:
           shared-key: ci
           cache-on-failure: true
+
+      # Node.js and protoc are version-pinned downloads; the vendor scripts are
+      # idempotent and skip the download when these are already present.
+      - name: Cache vendored Node.js and protoc
+        uses: actions/cache@v4
+        with:
+          path: |
+            crates-tauri/yaak-app-client/vendored/node
+            crates-tauri/yaak-app-client/vendored/protoc
+          key: vendored-${{ runner.os }}-${{ hashFiles('packages/plugin-runtime/.node-version', 'scripts/vendor-protoc.cjs') }}
 
       - run: vp install
       - run: npm run bootstrap
@@ -39,6 +56,7 @@ jobs:
   test-windows:
     name: Rust Tests (Windows)
     runs-on: windows-latest
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: voidzero-dev/setup-vp@v1
@@ -54,6 +72,14 @@ jobs:
         uses: arduino/setup-protoc@v3
         with:
           repo-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Cache vendored Node.js and protoc
+        uses: actions/cache@v4
+        with:
+          path: |
+            crates-tauri/yaak-app-client/vendored/node
+            crates-tauri/yaak-app-client/vendored/protoc
+          key: vendored-${{ runner.os }}-${{ hashFiles('packages/plugin-runtime/.node-version', 'scripts/vendor-protoc.cjs') }}
 
       - run: vp install
       - run: npm run bootstrap
