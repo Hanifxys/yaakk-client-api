@@ -7,6 +7,7 @@ import type { GenericCompletionConfig } from "../genericCompletion";
 import { genericCompletion } from "../genericCompletion";
 import type { TwigCompletionOption } from "./completion";
 import { twigCompletion } from "./completion";
+import { templateTagHover } from "./templateTagHover";
 import { templateTagsPlugin } from "./templateTags";
 import { parser as twigParser } from "./twig";
 import { textLanguage } from "@yaakapp-internal/ui/editor";
@@ -52,6 +53,7 @@ export function twig({
     language.data.of({ autocomplete: genericCompletion(autocomplete) }),
     base.language.data.of({ autocomplete: genericCompletion(autocomplete) }),
     templateTagsPlugin(options, onClickMissingVariable),
+    templateTagHover(options),
     ...extraExtensions,
   ];
 }

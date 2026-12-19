@@ -18,14 +18,17 @@ export const defaultDarkTheme: Theme = {
   label: "Yaak Graphite",
   dark: true,
   base: {
-    surface: "hsl(240, 7%, 8%)",
-    surfaceHighlight: "hsl(240, 6%, 14%)",
-    text: "hsl(240, 14%, 93%)",
-    textSubtle: "hsl(240, 9%, 66%)",
-    textSubtlest: "hsl(240, 10%, 57%)",
-    border: "hsl(240, 7%, 21%)",
-    primary: "hsl(245, 62%, 72%)",
-    secondary: "hsl(240, 8%, 60%)",
+    // A real content-vs-chrome ramp instead of one flat slab: 4% title bar < 6% sidebar <
+    // 8% response < 9.5% request < 12% dialog. The previous palette packed every surface
+    // into a 2.5pt band, so no amount of hue tuning could make the panes read as separate.
+    surface: "hsl(240, 7%, 9.5%)",
+    surfaceHighlight: "hsl(240, 6%, 15%)",
+    text: "hsl(240, 14%, 94%)",
+    textSubtle: "hsl(240, 9%, 68%)",
+    textSubtlest: "hsl(240, 10%, 58%)",
+    border: "hsl(240, 8%, 24%)",
+    primary: "hsl(245, 70%, 71%)",
+    secondary: "hsl(240, 8%, 62%)",
     info: "hsl(205, 80%, 64%)",
     success: "hsl(156, 62%, 55%)",
     notice: "hsl(42, 84%, 62%)",
@@ -43,21 +46,21 @@ export const defaultDarkTheme: Theme = {
       danger: "hsl(352, 80%, 60%)",
     },
     dialog: {
-      surface: "hsl(240, 8%, 10%)",
-      border: "hsl(240, 7%, 24%)",
+      surface: "hsl(240, 8%, 12%)",
+      border: "hsl(240, 8%, 27%)",
     },
     sidebar: {
-      surface: "hsl(240, 8%, 6.5%)",
-      border: "hsl(240, 7%, 18%)",
-      surfaceHighlight: "hsl(240, 7%, 12%)",
+      surface: "hsl(240, 9%, 6%)",
+      border: "hsl(240, 8%, 20%)",
+      surfaceHighlight: "hsl(240, 7%, 13%)",
     },
     responsePane: {
-      surface: "hsl(240, 7%, 7.5%)",
-      border: "hsl(240, 7%, 19%)",
+      surface: "hsl(240, 7%, 8%)",
+      border: "hsl(240, 8%, 21%)",
     },
     appHeader: {
-      surface: "hsl(240, 9%, 5.5%)",
-      border: "hsl(240, 7%, 17%)",
+      surface: "hsl(240, 12%, 4%)",
+      border: "hsl(240, 8%, 15%)",
     },
   },
 };
@@ -90,16 +93,16 @@ export const defaultLightTheme: Theme = {
       border: "hsl(34, 14%, 87%)",
     },
     sidebar: {
-      surface: "hsl(38, 28%, 97%)",
+      surface: "hsl(38, 28%, 95.5%)",
       border: "hsl(34, 14%, 89%)",
-      surfaceHighlight: "hsl(38, 26%, 93%)",
+      surfaceHighlight: "hsl(38, 26%, 92%)",
     },
     responsePane: {
-      surface: "hsl(38, 26%, 98%)",
+      surface: "hsl(38, 26%, 97.5%)",
       border: "hsl(34, 14%, 89%)",
     },
     appHeader: {
-      surface: "hsl(38, 28%, 96%)",
+      surface: "hsl(38, 28%, 93.5%)",
       border: "hsl(34, 14%, 88%)",
     },
   },

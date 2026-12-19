@@ -42,7 +42,8 @@ class TemplateTagWidget extends WidgetType {
           ? "x-theme-templateTag--primary"
           : "x-theme-templateTag--info"
     }`;
-    elt.title = this.option.invalid ? "Not Found" : (this.option.value ?? "");
+    // No `title`: the value is served by the editor's own hover tooltip, which is styled and
+    // doesn't wrap a long value into one unreadable line the way the browser tooltip does.
     elt.setAttribute("data-tag-type", this.option.type);
     if (typeof this.option.label === "string") elt.textContent = this.option.label;
     else elt.appendChild(this.option.label);
