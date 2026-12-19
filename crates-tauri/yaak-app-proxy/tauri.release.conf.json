@@ -4,7 +4,7 @@
   },
   "plugins": {
     "updater": {
-      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEVGRkFGMjQxRUNEOTQ3MzAKUldRd1I5bnNRZkw2NzRtMnRlWTN3R24xYUR3aGRsUjJzWGwvdHdEcGljb3ZJMUNlMjFsaHlqVU4K"
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEY3NEI0NjFDM0FDM0ZERTkKUldUcC9jTTZIRVpMOTJndTdESTNHTDJnYkFQNXFUdkxJOWs0UUg3aE5pQ0ZwcTh3NFV2N1ZlMlkK"
     }
   },
   "bundle": {
